@@ -369,24 +369,54 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
           if (snapshot.connectionState == ConnectionState.done) {
             return Padding(
               padding: const EdgeInsets.all(16),
-              child: Row(
-                children: [
-                  Expanded(
-                    flex: 58,
-                    child: _buildLeftCapturePanel(
-                      session: session,
-                      showPreview: _captureStarted && !_isSwitchingCamera,
-                    ),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    flex: 42,
-                    child: _buildRightControlPanel(
-                      session: session,
-                      recognizedActions: recognizedActions,
-                    ),
-                  ),
-                ],
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  // 计算视频实际显示宽度以对齐左侧面板
+                  // 用 previewSize（初始化即可用）比 _frameImageWidth 更稳定
+                  final ctrl = _cameraService.controller;
+                  final ps = ctrl?.value.previewSize;
+                  final rawW = (ps?.width ?? _frameImageWidth.toDouble()).clamp(
+                    1.0,
+                    double.infinity,
+                  );
+                  final rawH = (ps?.height ?? _frameImageHeight.toDouble())
+                      .clamp(1.0, double.infinity);
+                  // 始终取竖向比例（视频在横屏下以竖向呈现）
+                  final videoAspect = rawW < rawH ? rawW / rawH : rawH / rawW;
+
+                  // 纵向非视频元素高度估算：
+                  //   header ~40 + gap 12 + card-padding-v 24
+                  //   + fps-row 20 + gaps 20 + stats-row 20 = 136
+                  const verticalOverhead = 136.0;
+                  final videoH = (constraints.maxHeight - verticalOverhead)
+                      .clamp(60.0, constraints.maxHeight * 0.9);
+                  final videoW = videoH * videoAspect;
+                  // left panel = 视频宽度 + 卡片水平内边距 (12+12=24)
+                  final leftW = (videoW + 24.0).clamp(
+                    160.0,
+                    constraints.maxWidth * 0.52,
+                  );
+
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SizedBox(
+                        width: leftW,
+                        child: _buildLeftCapturePanel(
+                          session: session,
+                          showPreview: _captureStarted && !_isSwitchingCamera,
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: _buildRightControlPanel(
+                          session: session,
+                          recognizedActions: recognizedActions,
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
             );
           } else if (snapshot.hasError) {
@@ -579,7 +609,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
                 const SizedBox(height: 10),
                 Expanded(
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(18),
                     child: Container(
                       width: double.infinity,
                       color: const Color(0xFF0F1620),
