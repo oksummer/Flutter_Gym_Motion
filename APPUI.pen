@@ -1,0 +1,2929 @@
+{
+  "version": "2.13",
+  "children": [
+    {
+      "type": "frame",
+      "id": "bi8Au",
+      "x": 49,
+      "y": 0,
+      "name": "主界面",
+      "clip": true,
+      "width": 874,
+      "height": 402,
+      "fill": "#0B0B0E",
+      "gap": 16,
+      "padding": 16,
+      "children": [
+        {
+          "type": "frame",
+          "id": "8y8PC",
+          "name": "Left Capture",
+          "width": 446,
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 8,
+          "children": [
+            {
+              "type": "frame",
+              "id": "GMmWT",
+              "name": "leftHead",
+              "width": 430,
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "cBTyt",
+                  "name": "templateHeaderStrip",
+                  "width": 430,
+                  "height": 42,
+                  "fill": "#16161A",
+                  "cornerRadius": 14,
+                  "gap": 8,
+                  "padding": [
+                    6,
+                    8
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Qoc7U",
+                      "name": "templateLabelPill",
+                      "height": 30,
+                      "fill": "#0F1620",
+                      "cornerRadius": 10,
+                      "padding": [
+                        6,
+                        10
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "fjjRw",
+                          "name": "templateLabelText",
+                          "fill": "#8E8E93",
+                          "content": "动作模板",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "o5H55M",
+                      "name": "selectedTemplatePill",
+                      "width": 300,
+                      "height": 30,
+                      "fill": "#6366F1",
+                      "cornerRadius": 10,
+                      "padding": [
+                        6,
+                        12
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "A4GFSA",
+                          "name": "selectedTemplateText",
+                          "fill": "#FFFFFF",
+                          "content": "标准前滚翻训练模板",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 12,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "path",
+                          "id": "shDGF",
+                          "name": "templateOpenPathIcon",
+                          "geometry": "M6 3l8 6-8 6 0-3 4-3-4-3z",
+                          "viewBox": [
+                            0,
+                            0,
+                            18,
+                            18
+                          ],
+                          "fill": "#FFFFFF",
+                          "width": 18,
+                          "height": 18
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "EpmBi",
+                      "name": "rotateCameraButton",
+                      "width": 34,
+                      "height": 30,
+                      "fill": "#232436",
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "path",
+                          "id": "P4uo2",
+                          "name": "rotateCameraPathIcon",
+                          "geometry": "M4 7h2l1.2-1.5h3.6l1.2 1.5h2c0.8 0 1.5 0.7 1.5 1.5v5.5c0 0.8-0.7 1.5-1.5 1.5h-10c-0.8 0-1.5-0.7-1.5-1.5v-5.5c0-0.8 0.7-1.5 1.5-1.5z m5 6.5c1.7 0 3-1.3 3-3 0-1.7-1.3-3-3-3-1.7 0-3 1.3-3 3 0 1.7 1.3 3 3 3z m0-1.5c-0.8 0-1.5-0.7-1.5-1.5 0-0.8 0.7-1.5 1.5-1.5 0.8 0 1.5 0.7 1.5 1.5 0 0.8-0.7 1.5-1.5 1.5z m4.5-9.5l3.5 3-3.5 3v-2.1h-2v-1.8h2z",
+                          "viewBox": [
+                            0,
+                            0,
+                            20,
+                            20
+                          ],
+                          "fill": "#C7C9FF",
+                          "width": 20,
+                          "height": 20
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "oU6TS",
+              "name": "previewCard",
+              "width": 430,
+              "height": "fill_container",
+              "fill": "#16161A",
+              "cornerRadius": 20,
+              "layout": "vertical",
+              "padding": 6,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "sMI1y",
+                  "name": "preview4x3",
+                  "clip": true,
+                  "width": "fill_container",
+                  "height": 314,
+                  "fill": "#0F1620",
+                  "cornerRadius": 16,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "fy4aQ",
+                      "name": "statsFloatingOverlay",
+                      "width": "fill_container",
+                      "height": 38,
+                      "fill": "#101522dd",
+                      "padding": [
+                        8,
+                        12
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "xK2i0",
+                          "name": "liveStats",
+                          "fill": "#32D583",
+                          "content": "关键点 33/33  ·  延迟 16ms",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "cJ6cf",
+                          "name": "fpsStats",
+                          "fill": "#FAFAF9",
+                          "content": "60 FPS",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "G9VaDn",
+                      "name": "overlayFadeLip",
+                      "width": "fill_container",
+                      "height": 10,
+                      "fill": "#10152244"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Pbyl2",
+                      "name": "cameraBody",
+                      "width": "fill_container",
+                      "height": 266,
+                      "fill": "#0F1620",
+                      "layout": "vertical",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "rWYr9",
+                          "name": "previewHint",
+                          "fill": "#6B6B70",
+                          "content": "摄像头画面 & 动补骨骼",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "sjy3p",
+          "name": "Right Panel",
+          "width": 372,
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 8,
+          "children": [
+            {
+              "type": "frame",
+              "id": "0Wwqp",
+              "name": "metricRow",
+              "width": "fill_container",
+              "height": 39,
+              "gap": 6,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "TQEYD",
+                  "name": "scoreCard",
+                  "width": 331,
+                  "height": 39,
+                  "fill": "#1A1A1E",
+                  "cornerRadius": 14,
+                  "padding": [
+                    6,
+                    10
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "vUyPW",
+                      "name": "scoreLabel",
+                      "fill": "#8E8E93",
+                      "content": "动作标准度",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 11,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "QmZCE",
+                      "name": "scoreValue",
+                      "fill": "#32D583",
+                      "content": "92",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 18,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "j6Zft",
+                  "name": "settingsIconButton",
+                  "width": 35,
+                  "height": 39,
+                  "fill": "#1A1A1E",
+                  "cornerRadius": 13,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "m2J7D4",
+                      "name": "settingsIconShell",
+                      "width": 23,
+                      "height": 23,
+                      "fill": "#2A2B3A",
+                      "cornerRadius": 8,
+                      "layout": "vertical",
+                      "gap": 3,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "vcThJ",
+                          "name": "sliderBarTop",
+                          "width": 15,
+                          "height": 3,
+                          "fill": "#C7C9FF",
+                          "cornerRadius": 2
+                        },
+                        {
+                          "type": "frame",
+                          "id": "e1S1B",
+                          "name": "sliderBarMid",
+                          "width": 15,
+                          "height": 3,
+                          "fill": "#FFFFFF",
+                          "cornerRadius": 2
+                        },
+                        {
+                          "type": "frame",
+                          "id": "M0vaWA",
+                          "name": "sliderBarBottom",
+                          "width": 15,
+                          "height": 3,
+                          "fill": "#C7C9FF",
+                          "cornerRadius": 2
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "oI5SK",
+              "name": "AI Suggestion Card",
+              "width": "fill_container",
+              "height": "fill_container",
+              "fill": "#16161A",
+              "cornerRadius": 16,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "WaP2b",
+                  "name": "aiTitle",
+                  "fill": "#FAFAF9",
+                  "content": "实时动作反馈",
+                  "fontFamily": "Fraunces",
+                  "fontSize": 14,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "e0q5Q",
+                  "name": "aiHint",
+                  "fill": "#8E8E93",
+                  "content": "根据当前识别结果给出即时优化建议",
+                  "fontFamily": "DM Sans",
+                  "fontSize": 10,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "text",
+                  "id": "pgLsH",
+                  "name": "aiTip1",
+                  "fill": "#FAFAF9",
+                  "content": "• 核心收紧，保持骨盆中立，减少晃动",
+                  "fontFamily": "DM Sans",
+                  "fontSize": 11,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "text",
+                  "id": "v1DSk",
+                  "name": "aiTip2",
+                  "fill": "#FAFAF9",
+                  "content": "• 肩线略不平，左臂再抬高5-10度",
+                  "fontFamily": "DM Sans",
+                  "fontSize": 11,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "text",
+                  "id": "OmjQF",
+                  "name": "aiTip3",
+                  "fill": "#FAFAF9",
+                  "content": "• 每次动作定格1秒，提升识别稳定性",
+                  "fontFamily": "DM Sans",
+                  "fontSize": 11,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "XDOpm",
+              "name": "ctrl",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "lHFXP",
+                  "name": "startBtn",
+                  "width": "fill_container",
+                  "height": 44,
+                  "fill": "#32D583",
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": [
+                    10,
+                    8
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "nCKvL",
+                      "name": "startText",
+                      "fill": "#0B0B0E",
+                      "content": "开始采集",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "J2SqV",
+                  "name": "stopBtn",
+                  "width": "fill_container",
+                  "height": 44,
+                  "fill": "#E85A4F",
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": [
+                    10,
+                    8
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "X4aoh6",
+                      "name": "stopText",
+                      "fill": "#FFFFFF",
+                      "content": "停止采集",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "M2RA01",
+                  "name": "recordBtn",
+                  "width": "fill_container",
+                  "height": 44,
+                  "fill": "#6366f1",
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": [
+                    10,
+                    8
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "MeDvv",
+                      "name": "recordText",
+                      "fill": "#FAFAF9",
+                      "content": "动作记录",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "nDZnA",
+      "x": 49,
+      "y": 548,
+      "name": "模板选择界面",
+      "clip": true,
+      "width": 874,
+      "height": 402,
+      "fill": "#0B0B0E",
+      "gap": 12,
+      "padding": 14,
+      "children": [
+        {
+          "type": "frame",
+          "id": "X1xbq",
+          "name": "actionCategoryPanel",
+          "width": 200,
+          "height": "fill_container",
+          "fill": "#16161A",
+          "cornerRadius": 18,
+          "layout": "vertical",
+          "gap": 9,
+          "padding": 12,
+          "children": [
+            {
+              "type": "frame",
+              "id": "oaElv",
+              "name": "categoryTopRow",
+              "width": "fill_container",
+              "height": 32,
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "y4ipk",
+                  "name": "categoryTitle",
+                  "fill": "#FAFAF9",
+                  "content": "动作种类",
+                  "fontFamily": "Fraunces",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "YVcAK",
+                  "name": "importTemplateButton",
+                  "width": 30,
+                  "height": 30,
+                  "fill": "#6366F1",
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "Uqh2F",
+                      "name": "importPlusPathIcon",
+                      "geometry": "M9 3v12m-6-6h12",
+                      "viewBox": [
+                        0,
+                        0,
+                        18,
+                        18
+                      ],
+                      "fill": "#FFFFFF",
+                      "width": 18,
+                      "height": 18,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 2,
+                      "strokeLinecap": "round"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "q0xJw",
+              "name": "categoryHint",
+              "fill": "#8E8E93",
+              "content": "导入或选择训练模板",
+              "fontFamily": "DM Sans",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "ytNCx",
+              "name": "categoryList",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "FB0AZ",
+                  "name": "catFrontRoll",
+                  "width": "fill_container",
+                  "height": 54,
+                  "fill": "#6366F1",
+                  "cornerRadius": 12,
+                  "padding": [
+                    8,
+                    10
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "fUao4",
+                      "name": "catFrontRollTextGroup",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "pg42B",
+                          "name": "catFrontRollTitle",
+                          "fill": "#FFFFFF",
+                          "content": "前滚翻",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "RIdOc",
+                          "name": "catFrontRollDesc",
+                          "fill": "#E5E7EB",
+                          "content": "基础 · 入门",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 10,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "AKz3g",
+                      "name": "selectedTemplateCheckWrap",
+                      "width": 24,
+                      "height": 24,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 8,
+                      "layout": "vertical",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "path",
+                          "id": "W6c6H",
+                          "name": "selectedTemplateCheck",
+                          "geometry": "M3 7l3 3 5-6",
+                          "viewBox": [
+                            0,
+                            0,
+                            14,
+                            14
+                          ],
+                          "fill": "#6366F1",
+                          "width": 14,
+                          "height": 14,
+                          "stroke": "#6366F1",
+                          "strokeWidth": 2,
+                          "strokeLinejoin": "round",
+                          "strokeLinecap": "round"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "o1K2TH",
+                  "name": "catHandstand",
+                  "width": "fill_container",
+                  "height": 48,
+                  "fill": "#1A1A1E",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 2,
+                  "padding": [
+                    8,
+                    10
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "UShWh",
+                      "name": "catHandstandTitle",
+                      "fill": "#FAFAF9",
+                      "content": "倒立支撑",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "lJSRU",
+                      "name": "catHandstandDesc",
+                      "fill": "#8E8E93",
+                      "content": "力量 · 进阶",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 10,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "INwZJ",
+                  "name": "catCartwheel",
+                  "width": "fill_container",
+                  "height": 48,
+                  "fill": "#1A1A1E",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 2,
+                  "padding": [
+                    8,
+                    10
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "oGrQY",
+                      "name": "catCartwheelTitle",
+                      "fill": "#FAFAF9",
+                      "content": "侧手翻",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "nQt52",
+                      "name": "catCartwheelDesc",
+                      "fill": "#8E8E93",
+                      "content": "协调 · 进阶",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 10,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "DV4T9",
+                  "name": "catFrontFlip",
+                  "width": "fill_container",
+                  "height": 48,
+                  "fill": "#1A1A1E",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 2,
+                  "padding": [
+                    8,
+                    10
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "j1YG8",
+                      "name": "catFrontFlipTitle",
+                      "fill": "#FAFAF9",
+                      "content": "前空翻",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "jF6Ph",
+                      "name": "catFrontFlipDesc",
+                      "fill": "#8E8E93",
+                      "content": "爆发 · 高阶",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 10,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "oMuAr",
+          "name": "actionIntroPanel",
+          "width": 230,
+          "height": "fill_container",
+          "fill": "#16161A",
+          "cornerRadius": 18,
+          "layout": "vertical",
+          "gap": 8,
+          "padding": 12,
+          "children": [
+            {
+              "type": "text",
+              "id": "BpsJ5",
+              "name": "introTitle",
+              "fill": "#FAFAF9",
+              "content": "标准前滚翻训练模板",
+              "fontFamily": "Fraunces",
+              "fontSize": 18,
+              "fontWeight": "600"
+            },
+            {
+              "type": "text",
+              "id": "OU7zu",
+              "name": "introSubtitle",
+              "fill": "#8E8E93",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "适用于基础动作矫正与入门训练",
+              "fontFamily": "DM Sans",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "QN7r3",
+              "name": "targetTitle",
+              "fill": "#C7C9FF",
+              "content": "训练目标",
+              "fontFamily": "DM Sans",
+              "fontSize": 12,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "HmxfD",
+              "name": "targetBody",
+              "fill": "#FAFAF9",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "稳定团身、支撑时序与起身平衡。",
+              "fontFamily": "DM Sans",
+              "fontSize": 10,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "T7Rd5",
+              "name": "keyPointTitle",
+              "fill": "#C7C9FF",
+              "content": "动作要点",
+              "fontFamily": "DM Sans",
+              "fontSize": 12,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "vJ0i9",
+              "name": "introPoint1",
+              "fill": "#FAFAF9",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "• 下蹲团身，重心向前连续滚动",
+              "fontFamily": "DM Sans",
+              "fontSize": 10,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "pDjrU",
+              "name": "introPoint2",
+              "fill": "#FAFAF9",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "• 双手支撑靠近身体，避免肩线塌陷",
+              "fontFamily": "DM Sans",
+              "fontSize": 10,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "C4R8uX",
+              "name": "introPoint3",
+              "fill": "#FAFAF9",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "• 起身时双脚同时落地，保持身体平衡",
+              "fontFamily": "DM Sans",
+              "fontSize": 10,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "mbQ14",
+          "name": "templateVideoPanel",
+          "width": "fill_container",
+          "height": "fill_container",
+          "fill": "#16161A",
+          "cornerRadius": 18,
+          "layout": "vertical",
+          "gap": 5,
+          "padding": 8,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "pqj7b",
+              "name": "templateVideoTopActions",
+              "width": 361,
+              "height": 28,
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "y35oCx",
+                  "name": "templateVideoSectionTitle",
+                  "fill": "#FAFAF9",
+                  "content": "模板动作视频",
+                  "fontFamily": "Fraunces",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "hDO3j",
+                  "name": "templateBackButton",
+                  "height": 28,
+                  "fill": "#6366f1",
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": [
+                    5,
+                    10
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "F1J2A",
+                      "name": "backTemplateText",
+                      "fill": "#FAFAF9",
+                      "content": "返回捕捉",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "phyMD",
+              "name": "templateVideoPreview4x3",
+              "clip": true,
+              "width": 368,
+              "height": 276,
+              "fill": "#0F1620",
+              "cornerRadius": 16,
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "y16oBH",
+                  "name": "videoTopOverlay",
+                  "width": "fill_container",
+                  "height": 34,
+                  "fill": "#101522dd",
+                  "padding": [
+                    7,
+                    10
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "AL4sg",
+                      "name": "videoName",
+                      "fill": "#32D583",
+                      "content": "前滚翻标准示范",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "H90UA",
+                      "name": "videoTime",
+                      "fill": "#FAFAF9",
+                      "content": "00:12",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Y8Koc1",
+                  "name": "videoOverlayFade",
+                  "width": "fill_container",
+                  "height": 7,
+                  "fill": "#10152244"
+                },
+                {
+                  "type": "frame",
+                  "id": "v2QGul",
+                  "name": "templateVideoBody",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "fill": "#0F1620",
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Z0ylg",
+                      "name": "playButton",
+                      "width": 54,
+                      "height": 54,
+                      "fill": "#6366F1",
+                      "cornerRadius": 18,
+                      "layout": "vertical",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "path",
+                          "id": "VRM4s",
+                          "name": "playTriangle",
+                          "geometry": "M5 3l10 6-10 6z",
+                          "viewBox": [
+                            0,
+                            0,
+                            18,
+                            18
+                          ],
+                          "fill": "#FFFFFF",
+                          "width": 18,
+                          "height": 18
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "XeimI",
+                      "name": "videoHint",
+                      "fill": "#6B6B70",
+                      "textGrowth": "fixed-width-height",
+                      "width": 143,
+                      "height": 24,
+                      "content": "导入模板后显示动作视频预览",
+                      "textAlign": "center",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "FvVhI",
+              "name": "templateVideoModeSwitch",
+              "width": 368,
+              "height": 32,
+              "gap": 6,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "B3sBD",
+                  "name": "actionVideoModeButton",
+                  "width": "fill_container",
+                  "height": 32,
+                  "fill": "#6366F1",
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "TULVO",
+                      "name": "actionVideoModeText",
+                      "fill": "#FFFFFF",
+                      "content": "动作视频",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fl9nr",
+                  "name": "actionSequenceModeButton",
+                  "width": "fill_container",
+                  "height": 32,
+                  "fill": "#1A1A1E",
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "EecfW",
+                      "name": "actionSequenceModeText",
+                      "fill": "#FAFAF9",
+                      "content": "动作序列",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "IrCos",
+      "x": 958,
+      "y": 0,
+      "name": "设置对话框",
+      "clip": true,
+      "width": 400,
+      "height": 950,
+      "fill": "#0B0B0E",
+      "cornerRadius": 20,
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "yKtZj",
+          "name": "settingsContent",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "padding": [
+            14,
+            16
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "TPIt7",
+              "name": "cameraQualityCard",
+              "width": "fill_container",
+              "fill": "#16161A",
+              "cornerRadius": 16,
+              "layout": "vertical",
+              "gap": 12,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "m3uedJ",
+                  "name": "qualityHeader",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "RIaY4",
+                      "name": "qualityTitle",
+                      "fill": "#FAFAF9",
+                      "content": "摄像头画质",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 15,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "xB1ih",
+                      "name": "qualityHint",
+                      "fill": "#8E8E93",
+                      "content": "选择摄像头分辨率与帧率",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 11,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "m4msbG",
+                  "name": "qualityOptions",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "iiWue",
+                      "name": "qualityHigh",
+                      "width": "fill_container",
+                      "height": 48,
+                      "fill": "#6366F1",
+                      "cornerRadius": 12,
+                      "layout": "vertical",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "V219s1",
+                          "name": "qualityHighText",
+                          "fill": "#FAFAF9",
+                          "content": "高质量",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "VyM5w",
+                          "name": "qualityHighDesc",
+                          "fill": "#E5E7FF",
+                          "content": "细节复盘",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 9,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "mJq0g",
+                      "name": "qualityMid",
+                      "width": "fill_container",
+                      "height": 48,
+                      "fill": "#1A1A1E",
+                      "cornerRadius": 12,
+                      "layout": "vertical",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "pvsx1",
+                          "name": "qualityMidText",
+                          "fill": "#FAFAF9",
+                          "content": "中等质量",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "v0GMM",
+                          "name": "qualityMidDesc",
+                          "fill": "#8E8E93",
+                          "content": "推荐默认",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 9,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "LnnzX",
+                      "name": "qualityLow",
+                      "width": "fill_container",
+                      "height": 48,
+                      "fill": "#1A1A1E",
+                      "cornerRadius": 12,
+                      "layout": "vertical",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Z27jw",
+                          "name": "qualityLowText",
+                          "fill": "#FAFAF9",
+                          "content": "低质量",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Zn7so",
+                          "name": "qualityLowDesc",
+                          "fill": "#8E8E93",
+                          "content": "长时训练",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 9,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "R6C9ND",
+              "name": "modelTierCard",
+              "width": "fill_container",
+              "fill": "#16161A",
+              "cornerRadius": 16,
+              "layout": "vertical",
+              "gap": 12,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "NKjuK",
+                  "name": "tierHeader",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "U0vKG3",
+                      "name": "tierTitle",
+                      "fill": "#FAFAF9",
+                      "content": "视觉模型档位",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 15,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "H427y",
+                      "name": "tierHint",
+                      "fill": "#8E8E93",
+                      "content": "设置骨骼精度",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 11,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ShQuz",
+                  "name": "tierOptions",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "E3VJh",
+                      "name": "tierFast",
+                      "width": "fill_container",
+                      "height": 48,
+                      "fill": "#1A1A1E",
+                      "cornerRadius": 12,
+                      "layout": "vertical",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Mn7yl",
+                          "name": "tierFastText",
+                          "fill": "#FAFAF9",
+                          "content": "快速",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Q8McW",
+                          "name": "tierFastDesc",
+                          "fill": "#8E8E93",
+                          "content": "响应优先",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 9,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Y3AkVu",
+                      "name": "tierBalanced",
+                      "width": "fill_container",
+                      "height": 48,
+                      "fill": "#6366F1",
+                      "cornerRadius": 12,
+                      "layout": "vertical",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "u3oEn",
+                          "name": "tierBalText",
+                          "fill": "#FAFAF9",
+                          "content": "平衡",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "EAmof",
+                          "name": "tierBalDesc",
+                          "fill": "#E5E7FF",
+                          "content": "推荐默认",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 9,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "nNksa",
+                      "name": "tierAccurate",
+                      "width": "fill_container",
+                      "height": 48,
+                      "fill": "#1A1A1E",
+                      "cornerRadius": 12,
+                      "layout": "vertical",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Ibhg9",
+                          "name": "tierAccText",
+                          "fill": "#FAFAF9",
+                          "content": "精确",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "u5Nj4",
+                          "name": "tierAccDesc",
+                          "fill": "#8E8E93",
+                          "content": "评分复盘",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 9,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "MAQ4U",
+              "name": "modelSelectionCard",
+              "width": "fill_container",
+              "fill": "#16161A",
+              "cornerRadius": 16,
+              "layout": "vertical",
+              "gap": 10,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "gFEgi",
+                  "name": "modelHeader",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "TWLqn",
+                      "name": "modelTitle",
+                      "fill": "#FAFAF9",
+                      "content": "模型选择",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 15,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "icImg",
+                      "name": "modelHint",
+                      "fill": "#8E8E93",
+                      "content": "自定义添加姿态识别模型",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 11,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "MWLXd",
+                  "name": "customModelAddRow",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "y1T06",
+                      "name": "currentCustomModel",
+                      "width": "fill_container",
+                      "height": 38,
+                      "fill": "#232436",
+                      "cornerRadius": 10,
+                      "layout": "vertical",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "EpQS2",
+                          "name": "currentCustomModelText",
+                          "fill": "#FAFAF9",
+                          "content": "当前：ML Kit Pose",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 12,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "g34PbC",
+                      "name": "addModelButton",
+                      "height": 38,
+                      "fill": "#6366F1",
+                      "cornerRadius": 10,
+                      "gap": 5,
+                      "padding": [
+                        8,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "EAjeC",
+                          "name": "addModelIcon",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "plus",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        },
+                        {
+                          "type": "text",
+                          "id": "r7vzG",
+                          "name": "addModelText",
+                          "fill": "#FFFFFF",
+                          "content": "切换",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 12,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ALSE3",
+              "name": "aiAssistantCard",
+              "width": "fill_container",
+              "fill": "#16161A",
+              "cornerRadius": 16,
+              "layout": "vertical",
+              "gap": 12,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "J6MZM",
+                  "name": "aiHeader",
+                  "width": "fill_container",
+                  "height": 42,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "acxvg",
+                      "name": "aiHeaderText",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "mQ5B2",
+                          "name": "aiTitle",
+                          "fill": "#FAFAF9",
+                          "content": "AI 助手",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "a6Od2g",
+                          "name": "aiHint",
+                          "fill": "#8E8E93",
+                          "content": "配置 AI API",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 11,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "lq7io",
+                      "name": "aiHeaderActions",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "VuAHE",
+                          "name": "connectionTestButton",
+                          "height": 30,
+                          "fill": "#1A1A1E",
+                          "cornerRadius": 10,
+                          "layout": "vertical",
+                          "padding": [
+                            6,
+                            10
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "UdyN2",
+                              "name": "connectionTestText",
+                              "fill": "#FAFAF9",
+                              "content": "连通测试",
+                              "fontFamily": "DM Sans",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "t9neoJ",
+                          "name": "promptSettingsButton",
+                          "width": 30,
+                          "height": 30,
+                          "fill": "#1A1A1E",
+                          "cornerRadius": 10,
+                          "layout": "vertical",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "Kycul",
+                              "name": "promptSettingsGear",
+                              "width": 15,
+                              "height": 15,
+                              "icon": "settings",
+                              "library": "lucide",
+                              "fill": "#FAFAF9"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ibJ4L",
+                  "name": "apiKeyInputField",
+                  "width": "fill_container",
+                  "height": 44,
+                  "fill": "#1A1A1E",
+                  "cornerRadius": 12,
+                  "padding": 12,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "VwMI3",
+                      "name": "apiKeyPlaceholder",
+                      "fill": "#8E8E93",
+                      "content": "sk-***************",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "N79kQY",
+                      "name": "apiKeyEye",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "eye",
+                      "library": "lucide",
+                      "fill": "#8E8E93"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZSRgA",
+                  "name": "modelRow",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "b0ohWK",
+                      "name": "modelLabel",
+                      "fill": "#8E8E93",
+                      "content": "模型 ID",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Cd0ci",
+                      "name": "modelIdInputField",
+                      "width": "fill_container",
+                      "height": 36,
+                      "fill": "#1A1A1E",
+                      "cornerRadius": 8,
+                      "padding": 12,
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ZOqcg",
+                          "name": "modelIdPlaceholder",
+                          "fill": "#6B7280",
+                          "content": "deepseek-chat",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 11,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "APR7D",
+                          "name": "modelIdEditIcon",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "edit-3",
+                          "library": "lucide",
+                          "fill": "#8E8E93"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "vFxz7",
+                  "name": "endpointRow",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "jxh7v",
+                      "name": "endpointLabel",
+                      "fill": "#8E8E93",
+                      "content": "端点",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dTSoQ",
+                      "name": "endpointInputField",
+                      "width": "fill_container",
+                      "height": 36,
+                      "fill": "#1A1A1E",
+                      "cornerRadius": 8,
+                      "layout": "vertical",
+                      "padding": 12,
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "tYN8m",
+                          "name": "endpointText",
+                          "fill": "#6B7280",
+                          "content": "https://api.deepseek.com",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 11,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "rd5Hu",
+              "name": "saveSettingsButton",
+              "width": "fill_container",
+              "height": 46,
+              "fill": "#32D583",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "eeILJ",
+                  "name": "saveSettingsText",
+                  "fill": "#0B0B0E",
+                  "content": "保存设置",
+                  "fontFamily": "DM Sans",
+                  "fontSize": 14,
+                  "fontWeight": "700"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "rEw1c",
+      "x": 1387,
+      "y": 548,
+      "name": "动作记录界面",
+      "clip": true,
+      "width": 874,
+      "height": 402,
+      "fill": "#0B0B0E",
+      "gap": 12,
+      "padding": 14,
+      "children": [
+        {
+          "type": "frame",
+          "id": "jm35g",
+          "name": "recordListPanel",
+          "width": 247,
+          "height": "fill_container",
+          "fill": "#16161A",
+          "cornerRadius": 18,
+          "layout": "vertical",
+          "gap": 9,
+          "padding": 12,
+          "children": [
+            {
+              "type": "frame",
+              "id": "cuJfU",
+              "name": "recordListTop",
+              "width": "fill_container",
+              "height": 32,
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "nUcLX",
+                  "name": "recordListTitle",
+                  "fill": "#FAFAF9",
+                  "content": "采集记录",
+                  "fontFamily": "Fraunces",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "y4sGX",
+                  "name": "recordCount",
+                  "width": 30,
+                  "height": 30,
+                  "fill": "#6366F1",
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "HQhNN",
+                      "name": "recordCountText",
+                      "fill": "#FFFFFF",
+                      "content": "3",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "xh58x",
+              "name": "recordListHint",
+              "fill": "#8E8E93",
+              "content": "按动作与采集时间命名",
+              "fontFamily": "DM Sans",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "WuXvu",
+              "name": "recordList",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "x6rT2",
+                  "name": "recordItemFrontRoll",
+                  "width": "fill_container",
+                  "height": 56,
+                  "fill": "#6366F1",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 2,
+                  "padding": [
+                    8,
+                    10
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "yeBxB",
+                      "name": "recordFrontRollName",
+                      "fill": "#FFFFFF",
+                      "content": "前滚翻",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "fnYAw",
+                      "name": "recordFrontRollTime",
+                      "fill": "#E5E7EB",
+                      "content": "2026-06-02 14:26",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 10,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "DmDsq",
+                  "name": "recordItemCartwheel",
+                  "width": "fill_container",
+                  "height": 56,
+                  "fill": "#1A1A1E",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 2,
+                  "padding": [
+                    8,
+                    10
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Wgmv7",
+                      "name": "recordCartwheelName",
+                      "fill": "#FAFAF9",
+                      "content": "侧手翻",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "qCS1p",
+                      "name": "recordCartwheelTime",
+                      "fill": "#8E8E93",
+                      "content": "2026-06-02 13:58",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 10,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "hRi5e",
+                  "name": "recordItemHandstand",
+                  "width": "fill_container",
+                  "height": 56,
+                  "fill": "#1A1A1E",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 2,
+                  "padding": [
+                    8,
+                    10
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "NSREb",
+                      "name": "recordHandstandName",
+                      "fill": "#FAFAF9",
+                      "content": "倒立支撑",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "CY6dd",
+                      "name": "recordHandstandTime",
+                      "fill": "#8E8E93",
+                      "content": "2026-06-01 19:12",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 10,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "LcSmU",
+          "name": "videoComparePanel",
+          "width": 239,
+          "height": "fill_container",
+          "fill": "#16161A",
+          "cornerRadius": 18,
+          "layout": "vertical",
+          "gap": 4,
+          "padding": [
+            6,
+            10
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "RCvcM",
+              "name": "recordCompareTop",
+              "width": "fill_container",
+              "height": 24,
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "d7c5yN",
+                  "name": "recordCompareTitle",
+                  "fill": "#FAFAF9",
+                  "content": "视频对比",
+                  "fontFamily": "Fraunces",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "P4KQY",
+                  "name": "fullscreenButton",
+                  "width": 28,
+                  "height": 24,
+                  "fill": "#1A1A1E",
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "KyxEi",
+                      "name": "fullscreenIcon",
+                      "width": 13,
+                      "height": 13,
+                      "icon": "maximize-2",
+                      "library": "lucide",
+                      "fill": "#FAFAF9"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "f83rDv",
+              "name": "templateVideo4x3",
+              "clip": true,
+              "width": 216,
+              "height": 162,
+              "fill": "#071225",
+              "cornerRadius": 14,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "TKrlw",
+                  "x": 0,
+                  "y": 0,
+                  "name": "templateVideoShade",
+                  "width": 216,
+                  "height": 162,
+                  "fill": "#071225",
+                  "cornerRadius": 14
+                },
+                {
+                  "type": "frame",
+                  "id": "T3DYD",
+                  "x": 0,
+                  "y": 0,
+                  "name": "templateVideoTopOverlay",
+                  "width": 216,
+                  "height": 28,
+                  "fill": "#101522dd",
+                  "padding": [
+                    6,
+                    10
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "PUW5Z",
+                      "name": "templateVideoLabel",
+                      "fill": "#32D583",
+                      "content": "模板视频",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "WrJZe",
+                      "name": "templateVideoTime",
+                      "fill": "#FAFAF9",
+                      "content": "00:12",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 10,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "kIXKh",
+                  "x": 91,
+                  "y": 64,
+                  "name": "templatePlayButton",
+                  "width": 34,
+                  "height": 34,
+                  "fill": "#6366F1",
+                  "cornerRadius": 17,
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "fXDo5",
+                      "name": "templatePlayTriangle",
+                      "geometry": "M3 2l7 4-7 4z",
+                      "viewBox": [
+                        0,
+                        0,
+                        12,
+                        12
+                      ],
+                      "fill": "#FFFFFF",
+                      "width": 12,
+                      "height": 12
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "OGXmL",
+              "name": "actionVideo4x3",
+              "clip": true,
+              "width": 216,
+              "height": 162,
+              "fill": "#071225",
+              "cornerRadius": 14,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ebz66",
+                  "x": 0,
+                  "y": 0,
+                  "name": "actionVideoShade",
+                  "width": 216,
+                  "height": 162,
+                  "fill": "#071225",
+                  "cornerRadius": 14
+                },
+                {
+                  "type": "frame",
+                  "id": "XdXCe",
+                  "x": 0,
+                  "y": 0,
+                  "name": "actionVideoTopOverlay",
+                  "width": 216,
+                  "height": 28,
+                  "fill": "#101522dd",
+                  "padding": [
+                    6,
+                    10
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Xo1yA",
+                      "name": "actionVideoLabel",
+                      "fill": "#C7C9FF",
+                      "content": "动作视频",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "HOrYh",
+                      "name": "actionVideoTime",
+                      "fill": "#FAFAF9",
+                      "content": "00:15",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 10,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZK9PM",
+                  "x": 91,
+                  "y": 64,
+                  "name": "actionPlayButton",
+                  "width": 34,
+                  "height": 34,
+                  "fill": "#6366F1",
+                  "cornerRadius": 17,
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "XJptg",
+                      "name": "actionPlayTriangle",
+                      "geometry": "M3 2l7 4-7 4z",
+                      "viewBox": [
+                        0,
+                        0,
+                        12,
+                        12
+                      ],
+                      "fill": "#FFFFFF",
+                      "width": 12,
+                      "height": 12
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "XhzVT",
+          "name": "recordAdvicePanel",
+          "width": "fill_container",
+          "height": "fill_container",
+          "fill": "#16161A",
+          "cornerRadius": 18,
+          "layout": "vertical",
+          "gap": 9,
+          "padding": 12,
+          "children": [
+            {
+              "type": "frame",
+              "id": "IxUuU",
+              "name": "recordAdviceTop",
+              "width": "fill_container",
+              "height": 28,
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "a9Vdrh",
+                  "name": "recordAdviceTitle",
+                  "fill": "#FAFAF9",
+                  "content": "动作建议",
+                  "fontFamily": "Fraunces",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "RNKVO",
+                  "name": "backToCaptureInAdvice",
+                  "height": 26,
+                  "fill": "#6366f1",
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": [
+                    6,
+                    10
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "sKcos",
+                      "name": "backToCaptureInAdviceText",
+                      "fill": "#FAFAF9",
+                      "content": "返回捕捉",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "cEOw3",
+              "name": "recordAdviceHint",
+              "fill": "#8E8E93",
+              "content": "基于模板视频与动作视频差异生成",
+              "fontFamily": "DM Sans",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "xkFad",
+              "name": "recordAdvice1",
+              "fill": "#FAFAF9",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "• 起身阶段重心略偏后，建议提前收腹发力",
+              "fontFamily": "DM Sans",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "AmM9x",
+              "name": "recordAdvice2",
+              "fill": "#FAFAF9",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "• 双手支撑时间偏短，肩部稳定性还可提升",
+              "fontFamily": "DM Sans",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "HWK6R",
+              "name": "recordAdvice3",
+              "fill": "#FAFAF9",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "• 落地后停顿 1 秒，便于系统评价平衡表现",
+              "fontFamily": "DM Sans",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "r2bxRa",
+              "name": "adviceBottomSpacer",
+              "width": "fill_container",
+              "height": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "mgRP4",
+              "name": "generateAIAdviceButton",
+              "width": "fill_container",
+              "height": 44,
+              "fill": "#32D583",
+              "cornerRadius": 10,
+              "layout": "vertical",
+              "padding": [
+                9,
+                12
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "P3q8e",
+                  "name": "generateAIAdviceText",
+                  "fill": "#0B0B0E",
+                  "content": "生成AI动作建议",
+                  "fontFamily": "DM Sans",
+                  "fontSize": 13,
+                  "fontWeight": "700"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "SNQ7A",
+      "x": 1387,
+      "y": 0,
+      "name": "提示词设置页面",
+      "clip": true,
+      "width": 874,
+      "height": 402,
+      "fill": "#0B0B0E",
+      "gap": 12,
+      "padding": 14,
+      "children": [
+        {
+          "type": "frame",
+          "id": "nYYXB",
+          "name": "提示词模板列表",
+          "width": 220,
+          "height": "fill_container",
+          "fill": "#16161A",
+          "cornerRadius": 18,
+          "layout": "vertical",
+          "gap": 9,
+          "padding": 12,
+          "children": [
+            {
+              "type": "frame",
+              "id": "Iz8XT",
+              "name": "提示词列表顶部",
+              "width": "fill_container",
+              "height": 32,
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "J1iRym",
+                  "name": "提示词列表标题",
+                  "fill": "#FAFAF9",
+                  "content": "提示词模板",
+                  "fontFamily": "Fraunces",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "RJERw",
+                  "name": "新增提示词按钮",
+                  "width": 30,
+                  "height": 30,
+                  "fill": "#6366F1",
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "A6A6Y",
+                      "name": "新增提示词图标",
+                      "geometry": "M9 3v12m-6-6h12",
+                      "viewBox": [
+                        0,
+                        0,
+                        18,
+                        18
+                      ],
+                      "fill": "#FFFFFF",
+                      "width": 18,
+                      "height": 18,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 2,
+                      "strokeLinecap": "round"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "LRrD1",
+              "name": "提示词列表说明",
+              "fill": "#8E8E93",
+              "content": "选择 AI 建议生成策略",
+              "fontFamily": "DM Sans",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "X7KURH",
+              "name": "提示词模板条目列表",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "bItD6",
+                  "name": "提示词模板条目1",
+                  "width": "fill_container",
+                  "height": 54,
+                  "fill": "#6366F1",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 2,
+                  "padding": [
+                    8,
+                    10
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Q7Gm8",
+                      "name": "提示词模板名称1",
+                      "fill": "#FFFFFF",
+                      "content": "动作纠错",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "lifQH",
+                      "name": "提示词模板描述1",
+                      "fill": "#E5E7EB",
+                      "content": "默认建议",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 10,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "H7muxG",
+                  "name": "提示词模板条目2",
+                  "width": "fill_container",
+                  "height": 54,
+                  "fill": "#1A1A1E",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 2,
+                  "padding": [
+                    8,
+                    10
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "D6svM",
+                      "name": "提示词模板名称2",
+                      "fill": "#FAFAF9",
+                      "content": "鼓励型反馈",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ovS3H",
+                      "name": "提示词模板描述2",
+                      "fill": "#8E8E93",
+                      "content": "适合儿童训练",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 10,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "VPsh3",
+                  "name": "提示词模板条目3",
+                  "width": "fill_container",
+                  "height": 54,
+                  "fill": "#1A1A1E",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 2,
+                  "padding": [
+                    8,
+                    10
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "XYmQa",
+                      "name": "提示词模板名称3",
+                      "fill": "#FAFAF9",
+                      "content": "专业评分",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "GEWDV",
+                      "name": "提示词模板描述3",
+                      "fill": "#8E8E93",
+                      "content": "细化角度与时序",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 10,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "rLKXB",
+          "name": "提示词编辑区",
+          "width": 390,
+          "height": "fill_container",
+          "fill": "#16161A",
+          "cornerRadius": 18,
+          "layout": "vertical",
+          "gap": 10,
+          "padding": 12,
+          "children": [
+            {
+              "type": "frame",
+              "id": "M84R9u",
+              "name": "提示词编辑标题行",
+              "width": "fill_container",
+              "height": 32,
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "bM2F1",
+                  "name": "提示词编辑标题",
+                  "fill": "#FAFAF9",
+                  "content": "提示词内容",
+                  "fontFamily": "Fraunces",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "Z8spE",
+                  "name": "提示词状态",
+                  "fill": "#32D583",
+                  "content": "已启用",
+                  "fontFamily": "DM Sans",
+                  "fontSize": 10,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "GxQ2r",
+              "name": "系统提示词输入框",
+              "width": "fill_container",
+              "height": 255,
+              "fill": "#0F1620",
+              "cornerRadius": 14,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "D1Vl8",
+                  "name": "系统提示词内容",
+                  "fill": "#FAFAF9",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "你是一名体操动作评估助手。请基于模板动作和学生动作差异，输出清晰、可执行、鼓励性的改进建议。优先指出最影响评分的 3 个问题，并给出具体训练方法。",
+                  "fontFamily": "DM Sans",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "rvyyE",
+              "name": "提示词操作按钮组",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "HIlI2",
+                  "name": "保存提示词按钮",
+                  "width": "fill_container",
+                  "height": 42,
+                  "fill": "#32D583",
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "STgJk",
+                      "name": "保存提示词文字",
+                      "fill": "#0B0B0E",
+                      "content": "保存提示词",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "PmPUQ",
+                  "name": "恢复默认按钮",
+                  "width": "fill_container",
+                  "height": 42,
+                  "fill": "#1A1A1E",
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "obUMg",
+                      "name": "恢复默认文字",
+                      "fill": "#FAFAF9",
+                      "content": "预览测试",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "zjsmD",
+          "name": "提示词预览区",
+          "width": "fill_container",
+          "height": "fill_container",
+          "fill": "#16161A",
+          "cornerRadius": 18,
+          "layout": "vertical",
+          "gap": 9,
+          "padding": 12,
+          "children": [
+            {
+              "type": "frame",
+              "id": "e7m0jN",
+              "name": "提示词预览顶部",
+              "width": "fill_container",
+              "height": 32,
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "BpAli",
+                  "name": "提示词预览标题",
+                  "fill": "#FAFAF9",
+                  "content": "生成预览",
+                  "fontFamily": "Fraunces",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "Eu0v3",
+                  "name": "返回设置按钮",
+                  "height": 30,
+                  "fill": "#6366f1",
+                  "cornerRadius": 10,
+                  "layout": "vertical",
+                  "padding": [
+                    6,
+                    10
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "J5zMb",
+                      "name": "返回设置文字",
+                      "fill": "#FAFAF9",
+                      "content": "返回设置",
+                      "fontFamily": "DM Sans",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "J4MZRZ",
+              "name": "预览说明",
+              "fill": "#8E8E93",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "模拟 AI 助手根据当前提示词生成动作建议。",
+              "fontFamily": "DM Sans",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "n1V90Y",
+              "name": "提示词输出预览",
+              "width": "fill_container",
+              "height": "fill_container",
+              "fill": "#0F1620",
+              "cornerRadius": 14,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Z9oo34",
+                  "name": "预览建议1",
+                  "fill": "#FAFAF9",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "• 优先保持团身紧凑，滚动时下巴靠近胸口。",
+                  "fontFamily": "DM Sans",
+                  "fontSize": 11,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "text",
+                  "id": "hvhDr",
+                  "name": "预览建议2",
+                  "fill": "#FAFAF9",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "• 双手支撑稍晚，建议先练习蹲撑到滚动的衔接。",
+                  "fontFamily": "DM Sans",
+                  "fontSize": 11,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "text",
+                  "id": "v7Yn77",
+                  "name": "预览建议3",
+                  "fill": "#FAFAF9",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "• 起身阶段重心偏后，落地后停顿 1 秒观察平衡。",
+                  "fontFamily": "DM Sans",
+                  "fontSize": 11,
+                  "fontWeight": "500"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,38 +1,32 @@
 import 'package:flutter/material.dart';
 
+/// 应用颜色常量
 class AppColors {
-  // Primary colors
-  static const Color darkBackground = Color(0xFF0F0F1E);
-  static const Color darkCardBackground = Color(0xFF1A1A2E);
-  static const Color darkSecondary = Color(0xFF16213E);
+  AppColors._();
 
-  // Accent colors
-  static const Color primaryGreen = Color(0xFF00D699);
-  static const Color primaryCyan = Color(0xFF00BCD4);
-  static const Color accentRed = Color(0xFFFF6B6B);
-  static const Color accentPurple = Color(0xFF9D4EDD);
+  // ── 背景色 ──────────────────────────────────────────
+  static const Color scaffold = Color(0xFF0B0B0E);
+  static const Color card = Color(0xFF16161A);
+  static const Color cardDark = Color(0xFF0F1620);
+  static const Color cardOverlay = Color(0xDD101522);
+  static const Color tile = Color(0xFF1A1A1E);
+  static const Color tileAccent = Color(0xFF2A2B3A);
 
-  // Text colors
-  static const Color textPrimary = Color(0xFFFFFFFF);
-  static const Color textSecondary = Color(0xFFB0B0B0);
-  static const Color textTertiary = Color(0xFF808080);
+  // ── 主题色 ──────────────────────────────────────────
+  static const Color primary = Color(0xFF6366F1);
+  static const Color primaryLight = Color(0xFFC7C9FF);
+  static const Color primaryBg = Color(0xFF232436);
+  static const Color primarySurface = Color(0xFF0F1620);
 
-  // Status colors
-  static const Color successGreen = Color(0xFF4ECB71);
-  static const Color warningOrange = Color(0xFFFFB74D);
-  static const Color errorRed = Color(0xFFEF5350);
-  static const Color infoBluePurple = Color(0xFF9D5EEE);
+  // ── 状态色 ──────────────────────────────────────────
+  static const Color success = Color(0xFF32D583);
+  static const Color error = Color(0xFFE85A4F);
+  static const Color skeleton = Color(0xFF5EE4F1);
+  static const Color skeletonPoint = Color(0xFF8BE7F7);
 
-  // Gradient colors
-  static const LinearGradient greenGradient = LinearGradient(
-    colors: [Color(0xFF00D699), Color(0xFF2DD4BF)],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
-
-  static const LinearGradient redGradient = LinearGradient(
-    colors: [Color(0xFFFF6B6B), Color(0xFFFF8E8E)],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
+  // ── 文字色 ──────────────────────────────────────────
+  static const Color textPrimary = Color(0xFFFAFAF9);
+  static const Color textSecondary = Color(0xFF8E8E93);
+  static const Color textMuted = Color(0xFF6B6B70);
+  static const Color textOnPrimary = Color(0xFFE5E7FF);
 }

@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'screens/camera_screen.dart';
+import 'screens/home_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -24,16 +24,16 @@ class GymMotionCaptureApp extends StatelessWidget {
       title: '体操动作识别',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF00BCD4),
+          seedColor: const Color(0xFF6366F1),
           brightness: Brightness.dark,
         ),
-        scaffoldBackgroundColor: const Color(0xFF0F0F1E),
+        scaffoldBackgroundColor: const Color(0xFF060608),
         useMaterial3: true,
         textTheme: GoogleFonts.notoSansScTextTheme(
           ThemeData(brightness: Brightness.dark).textTheme,
         ),
       ),
-      home: const CameraScreen(),
+      home: const HomeScreen(),
       debugShowCheckedModeBanner: false,
     );
   }
