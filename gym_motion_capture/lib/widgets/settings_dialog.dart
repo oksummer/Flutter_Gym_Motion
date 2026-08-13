@@ -13,7 +13,7 @@ void showSettingsDialog({
   required ValueChanged<int> onModelChanged,
   required ValueChanged<int> onTierChanged,
   required void Function(String apiKey, String baseUrl, String model)
-      onAiConfigSaved,
+  onAiConfigSaved,
   required VoidCallback onPromptSettings,
 }) {
   showDialog(
@@ -23,9 +23,7 @@ void showSettingsDialog({
     builder: (context) {
       return Dialog(
         backgroundColor: AppColors.scaffold,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         child: SizedBox(
           width: 480,
           height: 520,
@@ -44,7 +42,7 @@ void showSettingsDialog({
 }
 
 class _SettingsDialogContent extends StatelessWidget {
-  const _SettingsDialogContent({
+  _SettingsDialogContent({
     required this.session,
     required this.onQualityChanged,
     required this.onModelChanged,
@@ -58,8 +56,9 @@ class _SettingsDialogContent extends StatelessWidget {
   final ValueChanged<int> onModelChanged;
   final ValueChanged<int> onTierChanged;
   final void Function(String apiKey, String baseUrl, String model)
-      onAiConfigSaved;
+  onAiConfigSaved;
   final VoidCallback onPromptSettings;
+  final GlobalKey<_AiSettingsSectionState> _aiSettingsKey = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
@@ -78,6 +77,7 @@ class _SettingsDialogContent extends StatelessWidget {
                 _buildModelSection(),
                 const SizedBox(height: 12),
                 _AiSettingsSection(
+                  key: _aiSettingsKey,
                   session: session,
                   onSaved: onAiConfigSaved,
                   onPromptSettings: onPromptSettings,
@@ -91,15 +91,11 @@ class _SettingsDialogContent extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           child: InkWell(
             onTap: () {
-              onAiConfigSaved(
-                session.aiApiKey ?? '',
-                session.aiApiBaseUrl,
-                session.aiModel,
-              );
+              _aiSettingsKey.currentState?.save();
               Navigator.of(context).pop();
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('设置已保存')),
-              );
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(const SnackBar(content: Text('设置已保存')));
             },
             borderRadius: BorderRadius.circular(12),
             child: Container(
@@ -129,9 +125,7 @@ class _SettingsDialogContent extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(20),
-        ),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
@@ -193,7 +187,9 @@ class _SettingsDialogContent extends StatelessWidget {
                         qualityOptions[index],
                         style: GoogleFonts.dmSans(
                           fontSize: 13,
-                          color: selected ? Colors.white : AppColors.textPrimary,
+                          color: selected
+                              ? Colors.white
+                              : AppColors.textPrimary,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -250,7 +246,9 @@ class _SettingsDialogContent extends StatelessWidget {
                         tierOptions[index],
                         style: GoogleFonts.dmSans(
                           fontSize: 13,
-                          color: selected ? Colors.white : AppColors.textPrimary,
+                          color: selected
+                              ? Colors.white
+                              : AppColors.textPrimary,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -328,11 +326,11 @@ class _SettingsDialogContent extends StatelessWidget {
       ),
     );
   }
-
 }
 
 class _AiSettingsSection extends StatefulWidget {
   const _AiSettingsSection({
+    super.key,
     required this.session,
     required this.onSaved,
     required this.onPromptSettings,
@@ -350,6 +348,7 @@ class _AiSettingsSectionState extends State<_AiSettingsSection> {
   late final TextEditingController _apiKeyController;
   late final TextEditingController _baseUrlController;
   late final TextEditingController _modelController;
+  bool _obscureApiKey = true;
 
   @override
   void initState() {
@@ -367,6 +366,14 @@ class _AiSettingsSectionState extends State<_AiSettingsSection> {
     _baseUrlController.dispose();
     _modelController.dispose();
     super.dispose();
+  }
+
+  void save() {
+    widget.onSaved(
+      _apiKeyController.text,
+      _baseUrlController.text,
+      _modelController.text,
+    );
   }
 
   @override
@@ -444,19 +451,36 @@ class _AiSettingsSectionState extends State<_AiSettingsSection> {
             child: Row(
               children: [
                 Expanded(
-                  child: Text(
-                    'sk-***************',
+                  child: TextField(
+                    controller: _apiKeyController,
+                    obscureText: _obscureApiKey,
                     style: GoogleFonts.dmSans(
                       fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.textSecondary,
+                      color: AppColors.textPrimary,
+                    ),
+                    decoration: InputDecoration(
+                      isDense: true,
+                      hintText: 'sk-...',
+                      hintStyle: GoogleFonts.dmSans(
+                        fontSize: 12,
+                        color: AppColors.textMuted,
+                      ),
+                      border: InputBorder.none,
                     ),
                   ),
                 ),
-                const Icon(
-                  Icons.visibility_outlined,
-                  size: 18,
-                  color: AppColors.textSecondary,
+                IconButton(
+                  tooltip: _obscureApiKey ? '显示 API Key' : '隐藏 API Key',
+                  onPressed: () {
+                    setState(() => _obscureApiKey = !_obscureApiKey);
+                  },
+                  icon: Icon(
+                    _obscureApiKey
+                        ? Icons.visibility_outlined
+                        : Icons.visibility_off_outlined,
+                    size: 18,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ],
             ),
@@ -475,32 +499,9 @@ class _AiSettingsSectionState extends State<_AiSettingsSection> {
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: Container(
-                  height: 36,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(
-                    color: AppColors.tile,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          'deepseek-chat',
-                          style: GoogleFonts.dmSans(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.textMuted,
-                          ),
-                        ),
-                      ),
-                      const Icon(
-                        Icons.edit_outlined,
-                        size: 14,
-                        color: AppColors.textSecondary,
-                      ),
-                    ],
-                  ),
+                child: _field(
+                  controller: _modelController,
+                  hint: 'deepseek-chat',
                 ),
               ),
             ],
@@ -519,22 +520,9 @@ class _AiSettingsSectionState extends State<_AiSettingsSection> {
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: Container(
-                  height: 36,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(
-                    color: AppColors.tile,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'https://api.deepseek.com',
-                    style: GoogleFonts.dmSans(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.textMuted,
-                    ),
-                  ),
+                child: _field(
+                  controller: _baseUrlController,
+                  hint: 'https://api.deepseek.com',
                 ),
               ),
             ],
@@ -552,17 +540,11 @@ class _AiSettingsSectionState extends State<_AiSettingsSection> {
     return TextField(
       controller: controller,
       obscureText: obscure,
-      style: GoogleFonts.dmSans(
-        fontSize: 12,
-        color: AppColors.textPrimary,
-      ),
+      style: GoogleFonts.dmSans(fontSize: 12, color: AppColors.textPrimary),
       decoration: InputDecoration(
         isDense: true,
         hintText: hint,
-        hintStyle: GoogleFonts.dmSans(
-          fontSize: 12,
-          color: AppColors.textMuted,
-        ),
+        hintStyle: GoogleFonts.dmSans(fontSize: 12, color: AppColors.textMuted),
         filled: true,
         fillColor: AppColors.tile,
         border: OutlineInputBorder(

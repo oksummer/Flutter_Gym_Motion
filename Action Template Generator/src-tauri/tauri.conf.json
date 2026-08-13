@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "动作模板工作室",
+  "version": "2.0.0",
+  "identifier": "com.motionstudio.template",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["**"]
+      }
+    },
+    "windows": [
+      {
+        "label": "main",
+        "title": "动作模板工作室",
+        "width": 1600,
+        "height": 934,
+        "minWidth": 1180,
+        "minHeight": 720,
+        "decorations": false,
+        "transparent": false,
+        "resizable": true
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "resources": ["../python/**/*", "../pose_landmarker_heavy.task"]
+  }
+}

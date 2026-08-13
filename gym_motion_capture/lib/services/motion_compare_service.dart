@@ -50,15 +50,23 @@ class MotionCompareService {
     }
 
     final nearest = _nearestTemplateFrame(current, templateFrames);
-    final currentErrors = _featureErrors(current, nearest.frame);
-    final localCost = _weightedError(currentErrors);
-    final sequenceCost = _buffer.length >= 8
-        ? _dtwDistance(
+    final alignment = _buffer.length >= 8
+        ? _dtwAlignment(
             _buffer,
             templateFrames,
             window: math.max(10, templateFrames.length ~/ 3),
           )
-        : localCost;
+        : null;
+    final matchedFrame = alignment?.frame ?? nearest.frame;
+    final matchedFrameIndex = _templateFrameIndex(matchedFrame, template.fps);
+    final phase = _phaseForFrame(
+      matchedFrame,
+      template.templatePhases,
+      template.fps,
+    );
+    final currentErrors = _featureErrors(current, matchedFrame);
+    final localCost = _weightedError(currentErrors);
+    final sequenceCost = alignment?.distance ?? localCost;
 
     final score = boundedScoreFromError(
       (localCost * 0.72) + (sequenceCost * 0.28),
@@ -75,18 +83,21 @@ class MotionCompareService {
 
     final rawSuggestions = _ruleSuggestions(
       template.knowledgeRules,
+      current,
       currentErrors,
       localCost,
       score,
+      phase,
+      matchedFrameIndex,
     );
-    final suggestions = _stableSuggestions(rawSuggestions, score);
+    final suggestions = _stableSuggestions(rawSuggestions);
 
     return MotionComparisonResult(
       score: score,
       stability: stability,
       symmetry: symmetry,
       suggestions: suggestions,
-      phaseLabel: _phaseLabel(nearest.frame),
+      phaseLabel: phase?.label ?? '未定义阶段',
       featureErrors: currentErrors,
     );
   }
@@ -112,7 +123,7 @@ class MotionCompareService {
     MotionFeatureFrame template,
   ) {
     return {
-      for (final metric in _weights.keys)
+      for (final metric in {...current.values.keys, ...template.values.keys})
         metric: (current[metric] - template[metric]).abs(),
     };
   }
@@ -120,15 +131,17 @@ class MotionCompareService {
   double _weightedError(Map<String, double> errors) {
     var total = 0.0;
     var weightTotal = 0.0;
-    for (final entry in errors.entries) {
-      final weight = _weights[entry.key] ?? 1;
-      total += entry.value * weight;
+    for (final entry in _weights.entries) {
+      final error = errors[entry.key];
+      if (error == null) continue;
+      total += error * entry.value;
+      final weight = entry.value;
       weightTotal += weight;
     }
     return weightTotal == 0 ? 0 : total / weightTotal;
   }
 
-  double _dtwDistance(
+  ({double distance, MotionFeatureFrame frame}) _dtwAlignment(
     List<MotionFeatureFrame> user,
     List<MotionFeatureFrame> template, {
     required int window,
@@ -146,53 +159,74 @@ class MotionCompareService {
       final start = math.max(1, i - band);
       final end = math.min(m, i + band);
       for (var j = start; j <= end; j++) {
-        final cost = _weightedError(_featureErrors(user[i - 1], template[j - 1]));
-        current[j] = cost + [prev[j], current[j - 1], prev[j - 1]].reduce(math.min);
+        final cost = _weightedError(
+          _featureErrors(user[i - 1], template[j - 1]),
+        );
+        current[j] =
+            cost + [prev[j], current[j - 1], prev[j - 1]].reduce(math.min);
       }
       prev = current;
     }
-    final normalized = current.sublist(1).reduce(math.min) / math.max(n, 1);
-    return normalized.isFinite ? normalized : 1;
+    var bestColumn = 1;
+    var bestCost = current[1];
+    for (var column = 2; column <= m; column += 1) {
+      if (current[column] < bestCost) {
+        bestCost = current[column];
+        bestColumn = column;
+      }
+    }
+    final normalized = bestCost / math.max(n, 1);
+    return (
+      distance: normalized.isFinite ? normalized : 1,
+      frame: template[bestColumn - 1],
+    );
   }
 
   List<String> _ruleSuggestions(
     List<KnowledgeRule> rules,
+    MotionFeatureFrame current,
     Map<String, double> errors,
     double localCost,
     double score,
+    MotionPhase? currentPhase,
+    int matchedFrameIndex,
   ) {
-    if (score >= 82 || localCost < 0.14) {
-      return const [
-        '动作整体接近模板，继续保持当前节奏。',
-        '手脚同步较稳定，注意落地轻缓。',
-      ];
-    }
     if (rules.isEmpty) {
       return _genericSuggestions(errors);
     }
-    final triggered = <({KnowledgeRule rule, double error})>[];
+    final triggered = <({KnowledgeRule rule, double priority})>[];
     for (final rule in rules) {
-      final error = _ruleError(rule.metric, errors, fallback: localCost);
-      if (error >= rule.thresholdNorm) {
-        triggered.add((rule: rule, error: error));
+      if (!_ruleApplies(rule, currentPhase, matchedFrameIndex)) continue;
+      final measurement = _ruleMeasurement(rule, current, errors);
+      if (measurement != null && _passesRule(rule, measurement)) {
+        final severityWeight = switch (rule.severity) {
+          'high' => 1.4,
+          'low' => 0.8,
+          _ => 1.0,
+        };
+        final priority =
+            (measurement - rule.threshold).abs() /
+            (rule.threshold.abs() + 1) *
+            severityWeight;
+        triggered.add((rule: rule, priority: priority));
       }
     }
-    triggered.sort((a, b) => b.error.compareTo(a.error));
+    triggered.sort((a, b) => b.priority.compareTo(a.priority));
     final suggestions = triggered
         .map((item) => item.rule.message)
         .where((message) => message.isNotEmpty)
         .take(3)
         .toList();
     if (suggestions.isNotEmpty) return suggestions;
-    return const [
-      '动作整体接近模板，继续保持手脚同步。',
-      '注意落地轻缓，保持躯干直立和左右幅度一致。',
-    ];
+    if (score >= 82 || localCost < 0.14) {
+      return const ['动作整体接近模板，继续保持当前节奏。', '当前关键阶段未触发纠错规则。'];
+    }
+    return const ['动作整体接近模板，继续保持手脚同步。', '注意落地轻缓，保持躯干直立和左右幅度一致。'];
   }
 
-  List<String> _stableSuggestions(List<String> next, double score) {
+  List<String> _stableSuggestions(List<String> next) {
     final signature = next.join('|');
-    final isPositive = score >= 82;
+    final isPositive = next.any((message) => message.startsWith('动作整体接近'));
 
     if (isPositive) {
       _heldSuggestions = next;
@@ -248,25 +282,74 @@ class MotionCompareService {
         : suggestions.toSet().take(3).toList(growable: false);
   }
 
-  double _ruleError(
-    String metric,
-    Map<String, double> errors, {
-    required double fallback,
-  }) {
-    final parts = metric.split('+').map((part) => part.trim()).toList();
+  double? _ruleMeasurement(
+    KnowledgeRule rule,
+    MotionFeatureFrame current,
+    Map<String, double> errors,
+  ) {
+    final parts = rule.metric.split('+').map((part) => part.trim()).toList();
     final values = <double>[];
     for (final part in parts) {
-      final value = errors[part];
+      final value = rule.operator == 'abs_diff_gt'
+          ? errors[part]
+          : current.values[part];
       if (value != null) values.add(value);
     }
-    return values.isEmpty ? fallback : mean(values);
+    if (values.isEmpty) return null;
+    return mean(values);
   }
 
-  String _phaseLabel(MotionFeatureFrame frame) {
-    final foot = frame['foot_width_norm'];
-    final hand = frame['hand_width_norm'];
-    if (foot > 1.6 && hand > 1.8) return '打开阶段';
-    if (foot < 0.8 && hand < 1.2) return '回收阶段';
-    return '过渡阶段';
+  bool _passesRule(KnowledgeRule rule, double value) {
+    return switch (rule.operator) {
+      'gt' => value > rule.threshold,
+      'gte' => value >= rule.threshold,
+      'lt' => value < rule.threshold,
+      'lte' => value <= rule.threshold,
+      'abs_diff_gt' => value > rule.threshold,
+      _ => false,
+    };
+  }
+
+  bool _ruleApplies(
+    KnowledgeRule rule,
+    MotionPhase? phase,
+    int matchedFrameIndex,
+  ) {
+    if (rule.scope == 'action') return true;
+    if (phase == null || rule.phaseId != phase.id) return false;
+    if (rule.scope == 'phase') return true;
+    if (rule.scope != 'keyframe' || rule.keyframeId == null) return false;
+    MotionPhaseKeyframe? target;
+    for (final keyframe in phase.keyframes) {
+      if (keyframe.id == rule.keyframeId) {
+        target = keyframe;
+        break;
+      }
+    }
+    if (target == null) return false;
+    return (matchedFrameIndex - target.frame).abs() <= rule.windowFrames;
+  }
+
+  int _templateFrameIndex(MotionFeatureFrame frame, double fps) {
+    return frame.frameIndex >= 0
+        ? frame.frameIndex
+        : (frame.timestampMs * fps / 1000).round();
+  }
+
+  MotionPhase? _phaseForFrame(
+    MotionFeatureFrame frame,
+    List<MotionPhase> phases,
+    double fps,
+  ) {
+    if (phases.isEmpty) return null;
+    final frameIndex = _templateFrameIndex(frame, fps);
+    for (final phase in phases) {
+      if (phase.containsFrame(frameIndex)) return phase;
+    }
+    return phases.reduce((best, candidate) {
+      final bestDistance = (best.peakFrame - frameIndex).abs();
+      final candidateDistance = (candidate.peakFrame - frameIndex).abs();
+      return candidateDistance < bestDistance ? candidate : best;
+    });
   }
 }

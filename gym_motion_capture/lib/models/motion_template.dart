@@ -9,6 +9,7 @@ class MotionTemplate {
     required this.fps,
     required this.recommendedSamplingFps,
     required this.featureSequence,
+    required this.templatePhases,
     required this.poseSequence,
     required this.knowledgeRules,
     required this.knowledgeBase,
@@ -23,6 +24,7 @@ class MotionTemplate {
   final double fps;
   final int recommendedSamplingFps;
   final List<MotionFeatureFrame> featureSequence;
+  final List<MotionPhase> templatePhases;
   final List<MotionPoseFrame> poseSequence;
   final List<KnowledgeRule> knowledgeRules;
   final String knowledgeBase;
@@ -40,23 +42,25 @@ class MotionTemplate {
     Uint8List? videoBytes,
   }) {
     final featureRows =
-        (sequenceData['feature_sequence'] as List<dynamic>?) ??
-            (sequenceData['feature_sequence_full_fps'] as List<dynamic>?) ??
-            const [];
+        (sequenceData['feature_sequence'] as List<dynamic>?) ?? const [];
 
     return MotionTemplate(
       title: _readString(metadata['title'], fallback: '未命名模板'),
       actionType: _readString(metadata['action_type'], fallback: 'unknown'),
       description: _readString(metadata['description']),
       fps: _readDouble(metadata['fps'], fallback: 30),
-      recommendedSamplingFps:
-          _readInt(metadata['recommended_sampling_fps'], fallback: 15),
+      recommendedSamplingFps: _readInt(
+        metadata['recommended_sampling_fps'],
+        fallback: 15,
+      ),
       featureSequence: featureRows
           .whereType<Map>()
-          .map((row) => MotionFeatureFrame.fromJson(
-                Map<String, dynamic>.from(row),
-              ))
+          .map(
+            (row) =>
+                MotionFeatureFrame.fromJson(Map<String, dynamic>.from(row)),
+          )
           .toList(growable: false),
+      templatePhases: _readTemplatePhases(sequenceData),
       poseSequence: _readPoseSequence(sequenceData),
       knowledgeRules: knowledgeRules,
       knowledgeBase: knowledgeBase,
@@ -68,10 +72,7 @@ class MotionTemplate {
 }
 
 class MotionPoseFrame {
-  const MotionPoseFrame({
-    required this.timestampMs,
-    required this.points,
-  });
+  const MotionPoseFrame({required this.timestampMs, required this.points});
 
   final int timestampMs;
   final Map<int, MotionPosePoint> points;
@@ -123,10 +124,12 @@ class MotionPosePoint {
 
 class MotionFeatureFrame {
   const MotionFeatureFrame({
+    this.frameIndex = -1,
     required this.timestampMs,
     required this.values,
   });
 
+  final int frameIndex;
   final int timestampMs;
   final Map<String, double> values;
 
@@ -142,6 +145,7 @@ class MotionFeatureFrame {
       }
     }
     return MotionFeatureFrame(
+      frameIndex: _readInt(json['frame_index'], fallback: -1),
       timestampMs: _readInt(json['timestamp_ms']),
       values: values,
     );
@@ -150,20 +154,101 @@ class MotionFeatureFrame {
   double operator [](String key) => values[key] ?? 0;
 }
 
+class MotionPhase {
+  const MotionPhase({
+    required this.id,
+    required this.label,
+    required this.category,
+    required this.startFrame,
+    required this.peakFrame,
+    required this.endFrame,
+    required this.peakTimestampMs,
+    this.keyframes = const [],
+  });
+
+  final String id;
+  final String label;
+  final String category;
+  final int startFrame;
+  final int peakFrame;
+  final int endFrame;
+  final int peakTimestampMs;
+  final List<MotionPhaseKeyframe> keyframes;
+
+  bool containsFrame(int frameIndex) {
+    return frameIndex >= startFrame && frameIndex <= endFrame;
+  }
+
+  factory MotionPhase.fromJson(Map<String, dynamic> json) {
+    final peakFrame = _readInt(json['peak_frame']);
+    final rows = json['keyframes'] as List<dynamic>?;
+    final keyframes = (rows ?? const [])
+        .whereType<Map>()
+        .map(
+          (row) => MotionPhaseKeyframe.fromJson(Map<String, dynamic>.from(row)),
+        )
+        .toList(growable: false);
+    return MotionPhase(
+      id: _readString(json['id']),
+      label: _readString(json['label']),
+      category: _readString(json['category']),
+      startFrame: _readInt(json['start_frame']),
+      peakFrame: peakFrame,
+      endFrame: _readInt(json['end_frame']),
+      peakTimestampMs: _readInt(json['peak_timestamp_ms']),
+      keyframes: keyframes,
+    );
+  }
+}
+
+class MotionPhaseKeyframe {
+  const MotionPhaseKeyframe({
+    required this.id,
+    required this.label,
+    required this.frame,
+    required this.timestampMs,
+    required this.primary,
+  });
+
+  final String id;
+  final String label;
+  final int frame;
+  final int timestampMs;
+  final bool primary;
+
+  factory MotionPhaseKeyframe.fromJson(Map<String, dynamic> json) {
+    return MotionPhaseKeyframe(
+      id: _readString(json['id']),
+      label: _readString(json['label'], fallback: '标准帧'),
+      frame: _readInt(json['frame']),
+      timestampMs: _readInt(json['timestamp_ms']),
+      primary: json['primary'] == true,
+    );
+  }
+}
+
 class KnowledgeRule {
   const KnowledgeRule({
     required this.id,
     required this.metric,
-    required this.phase,
-    required this.thresholdNorm,
+    required this.scope,
+    required this.phaseId,
+    required this.keyframeId,
+    required this.windowFrames,
+    required this.operator,
+    required this.threshold,
     required this.severity,
     required this.message,
   });
 
   final String id;
   final String metric;
-  final String phase;
-  final double thresholdNorm;
+  final String scope;
+  final String? phaseId;
+  final String? keyframeId;
+  final int windowFrames;
+  final String operator;
+  final double threshold;
   final String severity;
   final String message;
 
@@ -171,8 +256,12 @@ class KnowledgeRule {
     return KnowledgeRule(
       id: _readString(json['id'], fallback: 'rule'),
       metric: _readString(json['metric']),
-      phase: _readString(json['phase'], fallback: 'all'),
-      thresholdNorm: _readDouble(json['threshold_norm'], fallback: 0.2),
+      scope: _readString(json['scope']),
+      phaseId: _readNullableString(json['phase_id']),
+      keyframeId: _readNullableString(json['keyframe_id']),
+      windowFrames: _readInt(json['window_frames']),
+      operator: _readString(json['operator']),
+      threshold: _readDouble(json['threshold']),
       severity: _readString(json['severity'], fallback: 'medium'),
       message: _readString(json['message']),
     );
@@ -196,9 +285,7 @@ class MotionComparisonResult {
   final String phaseLabel;
   final Map<String, double> featureErrors;
 
-  MotionComparisonResult copyWith({
-    List<String>? suggestions,
-  }) {
+  MotionComparisonResult copyWith({List<String>? suggestions}) {
     return MotionComparisonResult(
       score: score,
       stability: stability,
@@ -249,9 +336,10 @@ double angleDeg(
   final n1 = math.sqrt(v1.x * v1.x + v1.y * v1.y + v1.z * v1.z);
   final n2 = math.sqrt(v2.x * v2.x + v2.y * v2.y + v2.z * v2.z);
   if (n1 == 0 || n2 == 0) return 0;
-  final cosine =
-      ((v1.x * v2.x + v1.y * v2.y + v1.z * v2.z) / (n1 * n2))
-          .clamp(-1.0, 1.0);
+  final cosine = ((v1.x * v2.x + v1.y * v2.y + v1.z * v2.z) / (n1 * n2)).clamp(
+    -1.0,
+    1.0,
+  );
   return math.acos(cosine) * 180 / math.pi;
 }
 
@@ -259,6 +347,11 @@ String _readString(Object? value, {String fallback = ''}) {
   if (value == null) return fallback;
   final text = value.toString();
   return text.isEmpty ? fallback : text;
+}
+
+String? _readNullableString(Object? value) {
+  final text = value?.toString().trim() ?? '';
+  return text.isEmpty ? null : text;
 }
 
 double _readDouble(Object? value, {double fallback = 0}) {
@@ -274,11 +367,21 @@ int _readInt(Object? value, {int fallback = 0}) {
 List<MotionPoseFrame> _readPoseSequence(Map<String, dynamic> sequenceData) {
   final rawRows =
       (sequenceData['pose_sequence'] as List<dynamic>?) ??
-          (sequenceData['sequence'] as List<dynamic>?) ??
-          const [];
+      (sequenceData['sequence'] as List<dynamic>?) ??
+      const [];
   return rawRows
       .whereType<Map>()
-      .map((row) => MotionPoseFrame.fromRawFrame(Map<String, dynamic>.from(row)))
+      .map(
+        (row) => MotionPoseFrame.fromRawFrame(Map<String, dynamic>.from(row)),
+      )
       .where((frame) => frame.points.isNotEmpty)
+      .toList(growable: false);
+}
+
+List<MotionPhase> _readTemplatePhases(Map<String, dynamic> sequenceData) {
+  final rows = (sequenceData['template_phases'] as List<dynamic>?) ?? const [];
+  return rows
+      .whereType<Map>()
+      .map((row) => MotionPhase.fromJson(Map<String, dynamic>.from(row)))
       .toList(growable: false);
 }

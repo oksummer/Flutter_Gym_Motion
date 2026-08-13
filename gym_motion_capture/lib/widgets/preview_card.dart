@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../constants/app_colors.dart';
 import '../models/gymnastics_analysis.dart';
+import '../services/pose_quality.dart';
 import 'pose_overlay_painter.dart';
 
 /// 预览卡片 - 显示摄像头画面和骨骼
@@ -23,7 +24,9 @@ class PreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final kpCount = isCapturing ? poseResult.keypointCount : 0;
+    final poseQuality = evaluatePoseQuality(poseResult.landmarks);
+    final kpCount = isCapturing ? poseQuality.visibleKeypointCount : 0;
+    final isPoseReliable = !isCapturing || poseQuality.isReliable;
     final latencyLabel = poseResult.latencyMs > 0
         ? '延迟 ${poseResult.latencyMs}ms'
         : '延迟 --';
@@ -49,10 +52,12 @@ class PreviewCard extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      '关键点 $kpCount/33  ·  $latencyLabel',
+                      '关键点 $kpCount/33${isPoseReliable ? '' : ' · 姿态遮挡'}  ·  $latencyLabel',
                       style: GoogleFonts.dmSans(
                         fontSize: 11,
-                        color: AppColors.success,
+                        color: isPoseReliable
+                            ? AppColors.success
+                            : AppColors.error,
                         fontWeight: FontWeight.w700,
                       ),
                     ),

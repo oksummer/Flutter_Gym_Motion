@@ -4,6 +4,7 @@ import '../models/gymnastics_analysis.dart';
 import '../models/motion_template.dart';
 import 'motion_compare_service.dart';
 import 'pose_feature_extractor.dart';
+import 'pose_quality.dart';
 
 /// 姿态检测服务 - 管理 ML Kit Pose Detection
 class PoseDetectionService {
@@ -16,7 +17,10 @@ class PoseDetectionService {
   /// 初始化检测器
   void initialize() {
     _detector ??= PoseDetector(
-      options: PoseDetectorOptions(model: PoseDetectionModel.base),
+      options: PoseDetectorOptions(
+        model: PoseDetectionModel.base,
+        mode: PoseDetectionMode.stream,
+      ),
     );
   }
 
@@ -43,6 +47,16 @@ class PoseDetectionService {
   }) {
     if (landmarks.isEmpty) {
       return GymnasticsAnalysis.empty();
+    }
+    if (!evaluatePoseQuality(landmarks).isReliable) {
+      return GymnasticsAnalysis(
+        score: 0,
+        stability: 0,
+        symmetry: 0,
+        suggestions: const ['当前姿态遮挡严重，暂不参与评分。'],
+        actionName: template?.title ?? '姿态识别不稳定',
+        timestamp: DateTime.now(),
+      );
     }
 
     final feature = _featureExtractor.extract(landmarks);
@@ -94,7 +108,7 @@ class PoseDetectionService {
     if (landmarks.isEmpty) return 0;
     final avgConfidence =
         landmarks.fold<double>(0, (sum, lm) => sum + lm.likelihood) /
-            landmarks.length;
+        landmarks.length;
     return (avgConfidence * 100).clamp(0, 100);
   }
 
@@ -109,11 +123,7 @@ class PoseDetectionService {
   }
 
   List<String> _generateSuggestions(List<PoseLandmark> landmarks) {
-    return [
-      '核心收紧，保持骨盆中立，减少晃动',
-      '肩线略不平，左臂再抬高5-10度',
-      '每次动作定格1秒，提升识别稳定性',
-    ];
+    return ['核心收紧，保持骨盆中立，减少晃动', '肩线略不平，左臂再抬高5-10度', '每次动作定格1秒，提升识别稳定性'];
   }
 
   /// 释放资源

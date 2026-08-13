@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 
 import '../constants/app_colors.dart';
+import '../services/pose_quality.dart';
 
 /// 姿态叠加层绘制器
 class PoseOverlayPainter extends CustomPainter {
@@ -34,7 +35,11 @@ class PoseOverlayPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (landmarks.isEmpty || imageSize == Size.zero) return;
+    if (landmarks.isEmpty ||
+        imageSize == Size.zero ||
+        !evaluatePoseQuality(landmarks).isReliable) {
+      return;
+    }
 
     final byType = {for (final lm in landmarks) lm.type: lm};
     final scaleX = size.width / imageSize.width;
@@ -48,7 +53,12 @@ class PoseOverlayPainter extends CustomPainter {
     for (final (startType, endType) in _edges) {
       final start = byType[startType];
       final end = byType[endType];
-      if (start == null || end == null) continue;
+      if (start == null ||
+          end == null ||
+          start.likelihood < 0.35 ||
+          end.likelihood < 0.35) {
+        continue;
+      }
 
       final startPoint = _mapPoint(start, scaleX, scaleY);
       final endPoint = _mapPoint(end, scaleX, scaleY);
@@ -61,6 +71,7 @@ class PoseOverlayPainter extends CustomPainter {
     final radius = math.max(2.5, size.shortestSide / 120);
 
     for (final landmark in landmarks) {
+      if (landmark.likelihood < 0.35) continue;
       final point = _mapPoint(landmark, scaleX, scaleY);
       canvas.drawCircle(point, radius, pointPaint);
     }

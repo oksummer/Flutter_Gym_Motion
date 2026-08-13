@@ -10,7 +10,7 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: GymMotionCaptureApp()));
 
     expect(find.text('动作模板'), findsOneWidget);
-    expect(find.text('AI动作建议'), findsOneWidget);
-    expect(find.text('开始'), findsOneWidget);
+    expect(find.text('实时动作反馈'), findsOneWidget);
+    expect(find.text('开始采集'), findsOneWidget);
   });
 }

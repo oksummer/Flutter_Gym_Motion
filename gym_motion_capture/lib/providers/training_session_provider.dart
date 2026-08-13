@@ -90,11 +90,13 @@ class TrainingSessionNotifier extends StateNotifier<TrainingSession>
     try {
       final template = await _templateBundleService.loadDefaultTemplate();
       _poseDetectionService.resetComparison();
+      _aiApiService.configurePrompt(template.knowledgeBase);
       _latestAiSuggestions = null;
       _latestAiSuggestionsAt = null;
       state = state.copyWith(
         isTemplateLoading: false,
         motionTemplate: template,
+        aiPrompt: _aiApiService.systemPrompt,
         selectedTemplate: TrainingTemplate(
           id: template.actionType,
           name: template.title,
@@ -313,11 +315,13 @@ class TrainingSessionNotifier extends StateNotifier<TrainingSession>
         sourceName: file.name,
       );
       _poseDetectionService.resetComparison();
+      _aiApiService.configurePrompt(template.knowledgeBase);
       _latestAiSuggestions = null;
       _latestAiSuggestionsAt = null;
       state = state.copyWith(
         isTemplateLoading: false,
         motionTemplate: template,
+        aiPrompt: _aiApiService.systemPrompt,
         selectedTemplate: TrainingTemplate(
           id: template.actionType,
           name: template.title,

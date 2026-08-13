@@ -1,0 +1,7 @@
+node_modules/
+dist/
+qa/
+src-tauri/target/
+python/**/__pycache__/
+*.pyc
+*.pyo
